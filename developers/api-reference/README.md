@@ -6,6 +6,8 @@ description: >-
 
 # API 参考
 
+本文介绍能量与带宽租赁 API。TRON gRPC 和 HTTP API 方法请参阅 [Node API 文档](https://tronsave.io/zh-CN/node-api/docs)。
+
 TronSave API 让你能够以编程方式在 TRON 网络上购买、续期和出售能量与带宽。每个端点都是通过 HTTPS 发起的 JSON REST 调用。
 
 ## 基础 URL

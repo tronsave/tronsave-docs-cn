@@ -1,5 +1,5 @@
 ---
-description: 使用你的 TronSave API 密钥，预估在选定的租赁时长内购买给定数量能量或带宽所需的 TRX。
+description: 预估购买 TRON 能量或带宽所需的 TRX；提供请求字段、响应说明与代码示例。
 ---
 
 # 预估 TRX
@@ -8,7 +8,7 @@ description: 使用你的 TronSave API 密钥，预估在选定的租赁时长�
 
 ## 端点
 
-<mark style="color:orange;">**`POST`**</mark> **`https://api.tronsave.io/v2/order-book/estimate-buy-resource`**
+<mark style="color:orange;">**`POST`**</mark> **`https://api.tronsave.io/v2/estimate-buy-resource`**
 
 {% hint style="info" %}
 **速率限制：** 每 1 秒 15 次请求。

@@ -4,6 +4,8 @@ description: TronSave API 开发者快速开始：约 10 分钟完成首次调�
 
 # TRON 能量 API 快速开始
 
+本文介绍能量与带宽租赁 API。TRON gRPC 和 HTTP API 方法请参阅 [Node API 文档](https://tronsave.io/zh-CN/node-api/docs)。
+
 本指南将带你完成第一次 TronSave API 调用 —— 从获取 API 密钥到成功成交你的第一笔能量订单 —— 大约只需 **10 分钟**。
 
 ## 开始之前
@@ -25,7 +27,7 @@ TronSave 为 API 调用支持**两种认证方式**。请选择适合你使用�
 3. 你的 API 密钥和充值地址将会显示出来 —— 请复制并保存它们。
 
 {% hint style="info" %}
-**正在测试？** 请使用位于 [testnet.tronsave.io](https://testnet.tronsave.io/) 的 Nile（测试网）—— 一切运作方式完全相同，但不会消耗真实的 TRX。请参阅下方的[测试环境](quickstart.md#test-environment-nile-testnet)表格。
+**正在测试？** 请使用位于 [testnet.tronsave.io](https://testnet.tronsave.io/) 的 Nile（测试网）—— 一切运作方式完全相同，但不会消耗真实的 TRX。请参阅下方的[测试环境](quickstart.md#ce-shi-huan-jing-nile-ce-shi-wang)表格。
 {% endhint %}
 
 ### 1.2 将 TRX 充值到你的内部账户
@@ -78,7 +80,9 @@ Content-Type: application/json
 
 **请求字段：**
 
-<table><thead><tr><th width="182">字段</th><th width="182">示例</th><th>说明</th></tr></thead><tbody><tr><td><code>receiver</code></td><td><code>"TFwUFW..."</code></td><td>将接收能量的 TRON 地址</td></tr><tr><td><code>resourceAmount</code></td><td><code>65000</code></td><td>要购买的能量数量（单次 USDT TRC-20 转账约消耗 65,000 能量；若收款地址从未持有过 USDT，则约需 130,000）</td></tr><tr><td><code>durationSec</code></td><td><code>259200</code></td><td>租赁时长（秒）—— <code>259200</code> = 3 天</td></tr><tr><td><code>unitPrice</code></td><td><code>"MEDIUM"</code></td><td>参见下方的价格表</td></tr></tbody></table>
+<table><thead><tr><th width="182">字段</th><th width="182">示例</th><th>说明</th></tr></thead><tbody><tr><td><code>receiver</code></td><td><code>"TFwUFW..."</code></td><td>将接收能量的 TRON 地址；用于 USDT 转账时，应填写发送 USDT 的地址</td></tr><tr><td><code>resourceAmount</code></td><td><code>65000</code></td><td>要购买的能量数量。65,000 是示例租赁数量，并非固定的单笔转账需求；下单前请确认当前转账估算结果</td></tr><tr><td><code>durationSec</code></td><td><code>259200</code></td><td>租赁时长（秒）—— <code>259200</code> = 3 天</td></tr><tr><td><code>unitPrice</code></td><td><code>"MEDIUM"</code></td><td>参见下方的价格表</td></tr></tbody></table>
+
+若收款地址当前持有 USDT，约需 64,285 能量；若其 USDT 余额为零，约需 130,285 能量。
 
 **选择 `unitPrice`：**
 
@@ -159,7 +163,7 @@ Content-Type: application/json
 ## 第 4 步 —— 查询订单状态
 
 ```http
-GET https://api.tronsave.io/v2/order/6818426a65fa8ea36d119d2c
+GET https://api.tronsave.io/v2/order/6818426a65fa8ea36d119999
 Headers: { "apikey": "YOUR_API_KEY" }
 ```
 
@@ -167,7 +171,7 @@ Headers: { "apikey": "YOUR_API_KEY" }
 {
   "error": false,
   "data": {
-    "id": "6818426a65fa8ea36d119d2c",
+    "id": "6818426a65fa8ea36d119999",
     "resourceAmount": 65000,
     "resourceType": "ENERGY",
     "fulfilledPercent": 100,   // 100 表示订单已完全撮合
